@@ -1,0 +1,123 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(120deg, #0f2027, #203a43, #2c5364);
+    color: white;
+}
+
+header {
+    text-align: center;
+    padding: 40px;
+    animation: fadeIn 2s;
+}
+
+nav {
+    text-align: center;
+    background: rgba(0,0,0,0.3);
+    padding: 15px;
+}
+
+nav a {
+    color: #00e5ff;
+    margin: 15px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: white;
+    transform: scale(1.1);
+}
+
+.container {
+    padding: 20px;
+}
+
+/* Новий блок з картинкою збоку */
+.flex {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.flex img {
+    width: 300px;
+    border-radius: 10px;
+}
+
+.card {
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    transition: 0.4s;
+    animation: slideUp 1s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    opacity: 0.7;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+@keyframes slideUp {
+    from {transform: translateY(50px); opacity: 0;}
+    to {transform: translateY(0); opacity: 1;}
+}
+
+/* Адаптація для телефону */
+@media (max-width: 768px) {
+
+  .container {
+    padding: 0 10px;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  nav a {
+    display: block;
+    margin: 5px;
+  }
+
+  .card {
+    padding: 15px;
+  }
+
+  /* Картинки під текстом на телефоні */
+  #internetQuiz img {
+    float: none;       /* прибираємо ліве позиціонування */
+    display: block;
+    margin: 0 auto 10px auto;
+    width: 100%;       /* адаптивна ширина */
+    max-width: 250px;
+  }
+
+  /* Кнопка ширша для пальців */
+  button {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+  }
+
+  /* Текст трохи більший */
+  p {
+    font-size: 16px;
+  }
+
+}
