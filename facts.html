@@ -2,13 +2,21 @@
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Факти</title>
 <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<header><h1>🤯 Цікаві факти</h1></header>
+<header><h1> Цікаві факти</h1></header>
+
+<button onclick="highContrast()">🌓 Контраст</button>
+<div class="controls">
+  <button onclick="changeTextSize(1)">Текст+</button>
+  <button onclick="changeTextSize(-1)">Текст-</button>
+ <input type="text" id="searchInput" placeholder="🔍 Пошук..." onkeyup="searchSite()">
+</div>
 
 <nav>
 <a href="index.html">Головна</a>
@@ -52,6 +60,8 @@
   </div>
 
 </div> 
+
+<script src="script.js"></script>
 
 </body>
 </html>

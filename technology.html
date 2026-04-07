@@ -2,13 +2,21 @@
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Технології</title>
 <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<header><h1>⚙️ Технології Інтернету</h1></header>
+<header><h1> Технології Інтернету</h1></header>
+
+<button onclick="highContrast()">🌓 Контраст</button>
+<div class="controls">
+  <button onclick="changeTextSize(1)">Текст+</button>
+  <button onclick="changeTextSize(-1)">Текст-</button>
+ <input type="text" id="searchInput" placeholder="🔍 Пошук..." onkeyup="searchSite()">
+</div>
 
 <nav>
 <a href="index.html">Головна</a>
@@ -88,6 +96,8 @@ HTTP/HTTPS — протоколи, які відповідають за пере
 <footer>
 <p>Проєкт | Технології Інтернету</p>
 </footer>
+
+<script src="script.js"></script>
 
 </body>
 </html>

@@ -2,10 +2,10 @@
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Інтерактивний тест про Інтернет</title>
 <link rel="stylesheet" href="style.css">
 <style>
-
 #internetQuiz img {
   width: 120px;       
   float: left;        
@@ -14,40 +14,48 @@
   border-radius: 8px;  
 }
 
+.option {
+  padding: 5px;
+  border-radius: 5px;
+  margin: 3px 0;
+  display: inline-block;
+}
 
 .correct {
   background-color: #d4edda;  
   color: #155724;             
   border-left: 5px solid #28a745;
-  padding: 5px;
-  border-radius: 5px;
 }
 
 .wrong {
   background-color: #f8d7da;  
   color: #721c24;             
   border-left: 5px solid #dc3545;
-  padding: 5px;
-  border-radius: 5px;
 }
 </style>
 </head>
 
 <body>
 
-<header><h1>📝 Інтерактивний тест про Інтернет</h1></header>
+<header><h1>Інтерактивний тест про Інтернет</h1></header>
+
+<button onclick="highContrast()">🌓 Контраст</button>
+<div class="controls">
+  <button onclick="changeTextSize(1)">Текст+</button>
+  <button onclick="changeTextSize(-1)">Текст-</button>
+  <input type="text" id="searchInput" placeholder="🔍 Пошук..." onkeyup="searchSite()">
+</div>
 
 <nav>
 <a href="index.html">Головна</a>
 <a href="history.html">Історія</a>
 <a href="technology.html">Технології</a>
 <a href="modern.html">Сьогодні</a>
-<a href="test.html">Тест</a>
-<a href="facts.html">Факти</a>
+<a href="facts.html">Цікаві факти</a>
+<a href="test.html">Інтерактивний тест</a>
 </nav>
 
 <div class="container">
-
 <div class="card clearfix">
 <h2>Перевір свої знання</h2>
 <p>Вибери правильні відповіді та натисни кнопку "Перевірити відповіді"</p>
@@ -56,25 +64,25 @@
   <div class="clearfix">
     <img src="https://images.unsplash.com/photo-1518770660439-4636190af475" alt="WWW">
     <p>1️⃣ Коли з’явилася Всесвітня павутина (WWW)?</p>
-    <input type="radio" name="q1" value="1980"> 1980<br>
-    <input type="radio" name="q1" value="1989"> 1989<br>
-    <input type="radio" name="q1" value="1995"> 1995<br>
+    <div class="option"><input type="radio" name="q1" value="1980" id="q1a"><label for="q1a">1980</label></div>
+    <div class="option"><input type="radio" name="q1" value="1989" id="q1b"><label for="q1b">1989</label></div>
+    <div class="option"><input type="radio" name="q1" value="1995" id="q1c"><label for="q1c">1995</label></div>
   </div>
 
   <div class="clearfix">
     <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31" alt="DNS">
     <p>2️⃣ Що робить DNS?</p>
-    <input type="radio" name="q2" value="перетворює імена сайтів у IP"> Перетворює імена сайтів у IP<br>
-    <input type="radio" name="q2" value="швидкість Інтернету"> Вимірює швидкість Інтернету<br>
-    <input type="radio" name="q2" value="зберігає файли"> Зберігає файли<br>
+    <div class="option"><input type="radio" name="q2" value="перетворює імена сайтів у IP" id="q2a"><label for="q2a">Перетворює імена сайтів у IP</label></div>
+    <div class="option"><input type="radio" name="q2" value="швидкість Інтернету" id="q2b"><label for="q2b">Вимірює швидкість Інтернету</label></div>
+    <div class="option"><input type="radio" name="q2" value="зберігає файли" id="q2c"><label for="q2c">Зберігає файли</label></div>
   </div>
 
   <div class="clearfix">
     <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c" alt="Статистика">
     <p>3️⃣ Який відсоток населення світу має доступ до Інтернету?</p>
-    <input type="radio" name="q3" value="60"> 60%<br>
-    <input type="radio" name="q3" value="70"> 70%<br>
-    <input type="radio" name="q3" value="80"> 80%<br>
+    <div class="option"><input type="radio" name="q3" value="60" id="q3a"><label for="q3a">60%</label></div>
+    <div class="option"><input type="radio" name="q3" value="70" id="q3b"><label for="q3b">70%</label></div>
+    <div class="option"><input type="radio" name="q3" value="80" id="q3c"><label for="q3c">80%</label></div>
   </div>
 
   <br>
@@ -83,7 +91,6 @@
 
 <p id="quizResult"></p>
 </div>
-
 </div>
 
 <footer>
@@ -100,20 +107,20 @@ function checkQuiz() {
 
     let score = 0;
     const quiz = document.getElementById("internetQuiz");
-    const inputs = quiz.querySelectorAll("input[type=radio]");
 
-       inputs.forEach(input => {
-        input.parentElement.classList.remove("correct", "wrong");
-    });
+    // прибираємо підсвічування
+    const options = quiz.querySelectorAll(".option");
+    options.forEach(option => option.classList.remove("correct","wrong"));
 
-       for (let key in correctAnswers) {
+    for (let key in correctAnswers) {
         const selected = quiz.querySelector(`input[name="${key}"]:checked`);
         if(selected) {
+            const optionDiv = selected.parentElement; // div.option
             if(selected.value === correctAnswers[key]) {
                 score++;
-                selected.parentElement.classList.add("correct");  
+                optionDiv.classList.add("correct");
             } else {
-                selected.parentElement.classList.add("wrong");    
+                optionDiv.classList.add("wrong");
             }
         }
     }

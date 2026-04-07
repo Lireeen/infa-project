@@ -11,6 +11,11 @@
 <header>
 <h1>🌐 Історія Інтернету</h1>
 <p>Як виникла мережа, що змінила світ</p>
+<button onclick="highContrast()">🌓 Контраст</button>
+<div class="controls">
+  <button onclick="changeTextSize(1)">Текст+</button>
+  <button onclick="changeTextSize(-1)">Текст-</button>
+</div>
 </header>
 
 <nav>
@@ -21,6 +26,10 @@
 <a href="facts.html">Цікаві факти</a>
 <a href="test.html">Інтерактивний тест</a>
 </nav>
+
+<div class="search-box">
+  <input type="text" id="searchInput" placeholder="🔍 Пошук..." onkeyup="searchSite()">
+</div>
 
 <div class="card flex">
 <img src="https://images.unsplash.com/photo-1518770660439-4636190af475">
@@ -54,6 +63,8 @@
 <footer>
 <p>Ψ Проєкт | 2026 | Шиндановіна Дар'я Ψ</p>
 </footer>
+
+<script src="script.js"></script>
 
 </body>
 </html>
